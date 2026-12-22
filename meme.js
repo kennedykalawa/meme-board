@@ -63,6 +63,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function setSavedMemes(memes) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(memes));
+    }
+
     function saveMeme(url, top, bottom) {
         const savedMemes = JSON.parse(localStorage.getItem('memes')) || [];
         savedMemes.push({ url, top, bottom });
