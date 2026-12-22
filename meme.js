@@ -196,6 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const container = document.createElement('div');
         container.classList.add('meme-container');
         container.dataset.memeId = id;
+        container.title = 'Click to remove meme';
         
         // Add fade-in animation
         container.style.opacity = '0';
