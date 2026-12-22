@@ -242,6 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Add download button
         const downloadBtn = document.createElement('button');
+        downloadBtn.type = 'button';
         downloadBtn.classList.add('download-btn');
         downloadBtn.textContent = 'Save 💾';
         downloadBtn.title = 'Download this meme';
