@@ -37,12 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         
-        // Create and append the new meme
-        const newMeme = createLayeredMeme(imageUrl, topText, bottomText);
+        // Create and append the new meme (saved once image loads)
+        const memeId = createMemeId();
+        const newMeme = createLayeredMeme(imageUrl, topText, bottomText, {
+            id: memeId,
+            shouldSave: true
+        });
         memeOutput.appendChild(newMeme);
-        
-        // Save to Local Storage
-        saveMeme(imageUrl, topText, bottomText);
         
         // Clear the form for the next meme
         memeForm.reset();
