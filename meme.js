@@ -91,10 +91,13 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function removeMemeFromStorage(url, top, bottom) {
-        const savedMemes = getSavedMemes().filter(meme =>
-            !(meme.url === url && meme.top === top && meme.bottom === bottom)
-        );
+    function removeMemeFromStorage(url, top, bottom, id) {
+        const savedMemes = getSavedMemes().filter(meme => {
+            if (id && meme.id) {
+                return meme.id !== id;
+            }
+            return !(meme.url === url && meme.top === top && meme.bottom === bottom);
+        });
         setSavedMemes(savedMemes);
     }
 
