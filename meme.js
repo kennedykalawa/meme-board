@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function loadSavedMemes() {
-        const savedMemes = JSON.parse(localStorage.getItem('memes')) || [];
+        const savedMemes = getSavedMemes();
         savedMemes.forEach(meme => {
             const newMeme = createLayeredMeme(meme.url, meme.top, meme.bottom);
             memeOutput.appendChild(newMeme);
