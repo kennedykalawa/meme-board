@@ -125,6 +125,22 @@ document.addEventListener('DOMContentLoaded', () => {
         return lines;
     }
 
+    function drawWrappedText(ctx, text, x, startY, maxWidth, lineHeight, alignBottom = false) {
+        const lines = wrapTextLines(ctx, text.toUpperCase(), maxWidth);
+        if (!lines.length) return;
+
+        ctx.textBaseline = alignBottom ? 'bottom' : 'top';
+        const ordered = alignBottom ? [...lines].reverse() : lines;
+
+        ordered.forEach((line, index) => {
+            const y = alignBottom
+                ? startY - index * lineHeight
+                : startY + index * lineHeight;
+            ctx.fillText(line, x, y, maxWidth);
+            ctx.strokeText(line, x, y, maxWidth);
+        });
+    }
+
     function downloadMeme(url, top, bottom) {
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
