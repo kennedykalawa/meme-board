@@ -60,4 +60,4 @@ That's pretty much it. Make some funny memes and share them with your friends!
 
 ---
 
-**Note**: The memes don't save anywhere, they're just on the page. If you refresh, they're gone. That's on purpose - keeps it simple!
+**Note**: Generated memes are saved automatically in your browser's `localStorage` once the image loads, so they persist across refreshes.
