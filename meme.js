@@ -174,6 +174,9 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Fade in when image loads
         img.onload = function() {
+            if (shouldSave) {
+                saveMeme(url, top, bottom, id);
+            }
             setTimeout(() => {
                 container.style.transition = 'all 0.3s ease';
                 container.style.opacity = '1';
