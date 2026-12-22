@@ -163,7 +163,8 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.strokeStyle = "black";
             ctx.lineWidth = fontSize / 15;
             ctx.textAlign = "center";
-            ctx.textBaseline = "top";
+            const maxTextWidth = canvas.width * 0.9;
+            const lineHeight = fontSize * 1.1;
             
             // Draw top text
             if (top) {
