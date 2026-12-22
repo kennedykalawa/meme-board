@@ -168,8 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Draw top text
             if (top) {
-                ctx.fillText(top.toUpperCase(), canvas.width / 2, 20);
-                ctx.strokeText(top.toUpperCase(), canvas.width / 2, 20);
+                drawWrappedText(ctx, top, canvas.width / 2, 20, maxTextWidth, lineHeight, false);
             }
             
             // Draw bottom text
