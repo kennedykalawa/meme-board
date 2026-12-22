@@ -152,7 +152,8 @@ document.addEventListener('DOMContentLoaded', () => {
         img.src = url;
     }
     
-    function createLayeredMeme(url, top, bottom) {
+    function createLayeredMeme(url, top, bottom, options = {}) {
+        const { id = createMemeId(), shouldSave = false } = options;
         // Main container setup
         const container = document.createElement('div');
         container.classList.add('meme-container');
