@@ -102,6 +102,27 @@ document.addEventListener('DOMContentLoaded', () => {
         setSavedMemes(savedMemes);
     }
 
+    function wrapTextLines(ctx, text, maxWidth) {
+        const words = text.trim().split(/\s+/);
+        const lines = [];
+        let currentLine = '';
+
+        words.forEach(word => {
+            const testLine = currentLine ? `${currentLine} ${word}` : word;
+            if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+                lines.push(currentLine);
+                currentLine = word;
+            } else {
+                currentLine = testLine;
+            }
+        });
+
+        if (currentLine) {
+            lines.push(currentLine);
+        }
+        return lines;
+    }
+
     function downloadMeme(url, top, bottom) {
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
