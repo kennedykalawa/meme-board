@@ -103,7 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function wrapTextLines(ctx, text, maxWidth) {
-        const words = text.trim().split(/\s+/);
+        const trimmed = text.trim();
+        if (!trimmed) return [];
+        const words = trimmed.split(/\s+/);
         const lines = [];
         let currentLine = '';
 
