@@ -67,6 +67,13 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(memes));
     }
 
+    function createMemeId() {
+        if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+            return crypto.randomUUID();
+        }
+        return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+    }
+
     function saveMeme(url, top, bottom) {
         const savedMemes = JSON.parse(localStorage.getItem('memes')) || [];
         savedMemes.push({ url, top, bottom });
