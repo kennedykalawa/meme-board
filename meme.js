@@ -83,7 +83,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function loadSavedMemes() {
         const savedMemes = getSavedMemes();
         savedMemes.forEach(meme => {
-            const newMeme = createLayeredMeme(meme.url, meme.top, meme.bottom);
+            const newMeme = createLayeredMeme(meme.url, meme.top, meme.bottom, {
+                id: meme.id,
+                shouldSave: false
+            });
             memeOutput.appendChild(newMeme);
         });
     }
