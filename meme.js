@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
             container.style.opacity = '0';
             
             // Remove from storage
-            removeMemeFromStorage(url, top, bottom);
+            removeMemeFromStorage(url, top, bottom, id);
             
             setTimeout(() => {
                 container.remove();
