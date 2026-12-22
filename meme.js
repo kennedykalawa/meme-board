@@ -74,9 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
         return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
     }
 
-    function saveMeme(url, top, bottom) {
+    function saveMeme(url, top, bottom, id = createMemeId()) {
         const savedMemes = getSavedMemes();
-        savedMemes.push({ url, top, bottom });
+        savedMemes.push({ id, url, top, bottom });
         setSavedMemes(savedMemes);
     }
 
