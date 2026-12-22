@@ -92,11 +92,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function removeMemeFromStorage(url, top, bottom) {
-        let savedMemes = JSON.parse(localStorage.getItem('memes')) || [];
-        savedMemes = savedMemes.filter(meme => 
+        const savedMemes = getSavedMemes().filter(meme =>
             !(meme.url === url && meme.top === top && meme.bottom === bottom)
         );
-        localStorage.setItem('memes', JSON.stringify(savedMemes));
+        setSavedMemes(savedMemes);
     }
 
     function downloadMeme(url, top, bottom) {
