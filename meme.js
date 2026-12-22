@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Configure text style
             const fontSize = Math.floor(canvas.width / 10);
-            ctx.font = `${fontSize}px Anton`;
+            ctx.font = `${fontSize}px Anton, Impact, sans-serif`;
             ctx.fillStyle = "white";
             ctx.strokeStyle = "black";
             ctx.lineWidth = fontSize / 15;
