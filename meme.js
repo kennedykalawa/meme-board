@@ -173,9 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Draw bottom text
             if (bottom) {
-                ctx.textBaseline = "bottom";
-                ctx.fillText(bottom.toUpperCase(), canvas.width / 2, canvas.height - 20);
-                ctx.strokeText(bottom.toUpperCase(), canvas.width / 2, canvas.height - 20);
+                drawWrappedText(ctx, bottom, canvas.width / 2, canvas.height - 20, maxTextWidth, lineHeight, true);
             }
             
             // Trigger download
