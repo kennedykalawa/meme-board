@@ -168,6 +168,9 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Error handling for broken image links
         img.onerror = function() {
+            if (!shouldSave) {
+                removeMemeFromStorage(url, top, bottom, id);
+            }
             alert("Failed to load image. Please check the URL.");
             container.remove();
         };
