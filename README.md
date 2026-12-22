@@ -60,4 +60,4 @@ That's pretty much it. Make some funny memes and share them with your friends!
 
 ---
 
-**Note**: Generated memes are saved automatically in your browser's `localStorage` once the image loads, so they persist across refreshes.
+**Note**: Generated memes are saved automatically in your browser's `localStorage` once the image loads, so they persist across refreshes. Click **Save 💾** to download a PNG, or click any meme card to remove it.
