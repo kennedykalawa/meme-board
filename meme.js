@@ -246,6 +246,7 @@ document.addEventListener('DOMContentLoaded', () => {
         downloadBtn.classList.add('download-btn');
         downloadBtn.textContent = 'Save 💾';
         downloadBtn.title = 'Download this meme';
+        downloadBtn.setAttribute('aria-label', 'Download this meme');
         container.appendChild(downloadBtn);
 
         downloadBtn.addEventListener('click', (e) => {
