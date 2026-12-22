@@ -157,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Main container setup
         const container = document.createElement('div');
         container.classList.add('meme-container');
+        container.dataset.memeId = id;
         
         // Add fade-in animation
         container.style.opacity = '0';
