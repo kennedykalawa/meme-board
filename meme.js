@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+    const STORAGE_KEY = 'memes';
+
     const memeForm = document.getElementById('meme-form');
     const imageLinkInput = document.getElementById('image-link');
     const topTextInput = document.getElementById('top-text'); 
